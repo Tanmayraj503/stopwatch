@@ -1,42 +1,34 @@
-let time = document.querySelector('.time');
-let [hours, minutes, seconds] = [0, 0, 0];
-let interval = null;
+// Landing animation logic for "tanmay raj"
+const brand = document.getElementById('brand');
+const part1 = document.getElementById('part1'); // "tanm"
+const part2 = document.getElementById('part2'); // "ay raj"
 
-function tick(){
-    seconds++;
-    if(seconds == 60){
-        minutes++;
-        seconds = 0;
-        if(minutes == 60){
-            hours++;
-            minutes = 0;
-        }
-    }
-    updateTime();
-}
-function updateTime(){
-let h = hours<10? "0" + hours : hours;
-let s = seconds<10? "0" + seconds : seconds;
-let m = minutes<10? "0" + minutes : minutes;
-time.innerHTML= h + ":" +  m + ":" + s;
+function revealStaggerThenMove() {
+  // Ensure initial state
+  part1.classList.remove('revealed', 'slow', 'fast');
+  part2.classList.remove('revealed', 'slow', 'fast');
+  brand.classList.remove('to-corner');
 
-}
+  // Reveal first segment in 0.3s
+  requestAnimationFrame(() => {
+    part1.classList.add('revealed', 'slow'); // 300ms
 
-function startwatch(){
-    if (interval !== null){
-        clearInterval(interval);
-    }
-    interval = setInterval(tick, 1000);
-}
-function stopwatch(){
-    clearInterval(interval);
-    updateTime();
+    // Reveal second segment after first completes (0.1s)
+    setTimeout(() => {
+      part2.classList.add('revealed', 'fast'); // 100ms
+
+      // After both visible, move brand to top-left smoothly
+      // Give a tiny delay to ensure opacity transitions finish
+      setTimeout(() => {
+        brand.classList.add('to-corner');
+      }, 120);
+    }, 300);
+  });
 }
 
-function resetwatch(){
-    clearInterval(interval);
-    [hours, minutes, seconds] = [0, 0, 0];
-    time.innerHTML = "00:00:00";
-    interval = null;
-    updateTime();
+// Kick off on DOM ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', revealStaggerThenMove);
+} else {
+  revealStaggerThenMove();
 }
