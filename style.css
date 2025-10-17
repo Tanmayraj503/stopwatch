@@ -1,41 +1,62 @@
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-body{
-    background-color: #081f29;
-    display: flex;
-    height: 100vh;
-    justify-content: center;
-    align-items: center;
+
+body {
+  background-color: #081f29;
+  height: 100vh;
+  overflow: hidden;
 }
-.container{
-    height: 180px;
-    width: 800px;
-    background-color: rgb(255, 255, 255);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    max-width: 80%;
+
+/* Center stage */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
-.buttons{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
+
+.brand {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffcc66;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-weight: 700;
+  font-size: clamp(36px, 8vw, 120px);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: left 800ms ease, top 800ms ease, transform 800ms ease;
 }
-.buttons img{
-    width: 50px;
-    margin: 0 20px;
-    cursor: pointer;
+
+.segment {
+  opacity: 0;
+  display: inline-block;
 }
-.buttons img:nth-child(2){
-    width: 80px;
+
+.segment.revealed {
+  opacity: 1;
+  transition: opacity 100ms ease;
 }
-.container .time{
-    font-size: 45px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: orange;
+
+.segment.revealed.fast {
+  transition-duration: 100ms;
+}
+
+.segment.revealed.slow {
+  transition-duration: 300ms;
+}
+
+/* Final resting place: top-left */
+.brand.to-corner {
+  left: 24px;
+  top: 20px;
+  transform: translate(0, 0);
+  font-size: clamp(20px, 3vw, 32px);
+  letter-spacing: 0.03em;
 }
