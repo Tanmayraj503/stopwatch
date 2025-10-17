@@ -1,42 +1,28 @@
-let time = document.querySelector('.time');
-let [hours, minutes, seconds] = [0, 0, 0];
-let interval = null;
+document.addEventListener("DOMContentLoaded", () => {
+  const brand = document.getElementById("brand");
+  const part1 = document.querySelector(".part1");
+  const part2 = document.querySelector(".part2");
 
-function tick(){
-    seconds++;
-    if(seconds == 60){
-        minutes++;
-        seconds = 0;
-        if(minutes == 60){
-            hours++;
-            minutes = 0;
-        }
-    }
-    updateTime();
-}
-function updateTime(){
-let h = hours<10? "0" + hours : hours;
-let s = seconds<10? "0" + seconds : seconds;
-let m = minutes<10? "0" + minutes : minutes;
-time.innerHTML= h + ":" +  m + ":" + s;
+  if (!brand || !part1 || !part2) return;
 
-}
+  // Kick off first reveal on next paint for smoother start
+  requestAnimationFrame(() => {
+    part1.classList.add("show");
+  });
 
-function startwatch(){
-    if (interval !== null){
-        clearInterval(interval);
-    }
-    interval = setInterval(tick, 1000);
-}
-function stopwatch(){
-    clearInterval(interval);
-    updateTime();
-}
+  // After part1 finishes its reveal, show part2
+  const onPart1End = (event) => {
+    if (event.propertyName !== "opacity") return;
+    part1.removeEventListener("transitionend", onPart1End);
+    part2.classList.add("show");
+  };
+  part1.addEventListener("transitionend", onPart1End);
 
-function resetwatch(){
-    clearInterval(interval);
-    [hours, minutes, seconds] = [0, 0, 0];
-    time.innerHTML = "00:00:00";
-    interval = null;
-    updateTime();
-}
+  // After part2 finishes its reveal, move brand to the top-left corner
+  const onPart2End = (event) => {
+    if (event.propertyName !== "opacity") return;
+    part2.removeEventListener("transitionend", onPart2End);
+    brand.classList.add("to-corner");
+  };
+  part2.addEventListener("transitionend", onPart2End);
+});
